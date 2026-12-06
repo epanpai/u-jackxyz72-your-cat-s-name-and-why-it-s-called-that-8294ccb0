@@ -24,6 +24,13 @@ def main() -> None:
         raise SystemExit("entry must be 1-280 characters")
     if "\n" in text or "\r" in text:
         raise SystemExit("entry must be a single line")
+    # The brief's form: a name, then the reason behind it, in one line.
+    # The comma after the name is the hinge -- without it the line would
+    # be a name alone or a reason alone, and the judge's first criterion
+    # (name + reason in one line) would fail.
+    name, sep, reason = text.partition(",")
+    if not sep or not name.strip() or not reason.strip():
+        raise SystemExit("entry must give the cat's name and its reason")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
